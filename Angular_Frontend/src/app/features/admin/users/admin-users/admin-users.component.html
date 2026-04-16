@@ -1,0 +1,90 @@
+<div class="admin-container">
+  <div class="header-section">
+    <div class="header-left">
+      <p class="lock-admin">If you locked the admin then hit this url : http://localhost:3000/api/admin/unlock-admin </p>
+      <h2 class="fw-bold">User Management</h2>
+      <p class="text-muted">Monitor and control system access for all users.</p>
+    </div>
+    <div class="stats-badge">
+      Total Users: <strong>{{ users.length }}</strong>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loader-container">
+      <div class="spinner-violet"></div>
+      <p>Loading user database...</p>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="table-card">
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User Details</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td><span class="text-muted">#{{ user.id }}</span></td>
+                <td>
+                  <div class="user-details-cell">
+                    <span class="fw-bold">{{ user.name }}</span>
+                    <small class="text-muted">{{ user.email }}</small>
+                  </div>
+                </td>
+                <td>
+                  <span class="role-badge" [attr.data-role]="user.role">
+                    {{ user.role }}
+                  </span>
+                </td>
+                <td>
+                  @if (user.isLocked) {
+                    <span class="status-badge status-locked">
+                      <i class="bi bi-lock-fill"></i> Locked
+                    </span>
+                  } @else {
+                    <span class="status-badge status-active">
+                      <i class="bi bi-check-circle-fill"></i> Active
+                    </span>
+                  }
+                </td>
+                <td class="text-center">
+                  <button 
+                    class="btn-action"
+                    [disabled]="processingUserId === user.id"
+                    (click)="toggleLock(user)"
+                    [class.lock]="!user.isLocked"
+                    [class.unlock]="user.isLocked"
+                    [title]="user.isLocked ? 'Unlock User' : 'Lock User'">
+                    
+                    @if (processingUserId === user.id) {
+                      <span class="spinner-inline"></span>
+                    } @else {
+                      <i [className]="user.isLocked ? 'bi bi-unlock' : 'bi bi-lock'"></i>
+                      {{ user.isLocked ? 'Unlock' : 'Lock' }}
+                    }
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-state">
+                  <i class="bi bi-people text-muted"></i>
+                  <p>No users found in the system.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

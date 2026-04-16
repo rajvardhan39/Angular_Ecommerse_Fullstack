@@ -1,0 +1,69 @@
+<div class="shop-page">
+  <header class="shop-header">
+    <div class="header-overlay">
+      <h1>Account Settings</h1>
+      <p>Manage your personal details and security</p>
+    </div>
+  </header>
+
+  <div class="shop-container" *ngIf="user">
+    
+    <aside class="filter-sidebar">
+      <div class="profile-summary">
+        <div class="avatar-circle">{{ user.name.charAt(0) | uppercase }}</div>
+        <h3 class="user-name">{{ user.name }}</h3>
+        <p class="user-email">{{ user.email }}</p>
+        <span class="user-badge">Premium Member</span>
+      </div>
+
+      <div class="stats-group">
+        <div class="stat-card">
+          <span class="label">Orders</span>
+          <span class="value">{{ user.totalOrders }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">Spending</span>
+          <span class="value accent">{{ user.totalSpending | currency }}</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="profile-content">
+      <div class="settings-card">
+        <h2 class="section-title">Personal Information</h2>
+        <form (ngSubmit)="onUpdate()" class="modern-form">
+          
+          <div class="input-section">
+            <label>Email Address</label>
+            <div class="field-wrapper">
+              <input type="email" [value]="user.email" readonly class="readonly">
+              <i class="bi bi-lock-fill"></i>
+            </div>
+          </div>
+
+          <div class="input-section">
+            <label>Display Name</label>
+            <div class="field-wrapper">
+              <input type="text" [(ngModel)]="updateData.name" name="name" placeholder="Enter your name">
+              <i class="bi bi-person"></i>
+            </div>
+          </div>
+
+          <div class="input-section">
+            <label>Update Password</label>
+            <div class="field-wrapper">
+              <input type="password" [(ngModel)]="updateData.password" name="password" placeholder="Leave blank to keep current">
+              <i class="bi bi-shield-lock"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="save-button">
+            Save Changes
+          </button>
+          
+        </form>
+      </div>
+    </main>
+
+  </div>
+</div>

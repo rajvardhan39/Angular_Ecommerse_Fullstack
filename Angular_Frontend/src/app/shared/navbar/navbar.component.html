@@ -1,0 +1,57 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow sticky-top">
+  <div class="container">
+    @if (isLoggedin && userRole === 'ADMIN') {
+      <a class="navbar-brand fw-bold d-flex align-items-center" routerLink="/admin/stats">MYSTORE</a>
+    } @else {
+      <a class="navbar-brand fw-bold d-flex align-items-center" routerLink="/">MYSTORE</a>
+    }
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+
+      @if (isLoggedin && userRole === 'ADMIN') {
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/stats" routerLinkActive="active">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/users" routerLinkActive="active">Users</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/products" routerLinkActive="active">Products</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/categories" routerLinkActive="active">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/admin/orders" routerLinkActive="active">Orders</a></li>
+        </ul>
+      } 
+      
+      @else {
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a></li>
+          @if (isLoggedin) {
+            <li class="nav-item"><a class="nav-link" routerLink="/orders" routerLinkActive="active">My Orders</a></li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/cart" routerLinkActive="active">
+                Cart <span class="badge bg-primary">{{currentCount}}</span>
+              </a>
+            </li>
+              <li class="nav-item"><a class="nav-link" routerLink="/user-pro" routerLinkActive="active">My Profile</a></li>
+          }
+        </ul>
+      }
+<ul class="navbar-nav ms-auto align-items-center">
+        @if (!isLoggedin) {
+          <li class="nav-item"><a class="nav-link" routerLink="/login">Login</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-outline-light btn-sm" routerLink="/register">Register</a></li>
+        } @else {
+          <li class="nav-item">
+            <span class="role-badge me-3" [ngClass]="userRole === 'ADMIN' ? 'badge-admin' : 'badge-customer'">
+              {{userRole}}
+            </span>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-danger btn-sm" (click)="logout()">Logout</button>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

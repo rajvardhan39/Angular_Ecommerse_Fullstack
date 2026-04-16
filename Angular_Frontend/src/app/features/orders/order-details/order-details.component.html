@@ -1,0 +1,85 @@
+<div class="order-details-container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <button class="btn-back" (click)="goBack()">
+      <i class="bi bi-arrow-left"></i> Back to History
+    </button>
+    <h2 class="m-0">Order Details</h2>
+  </div>
+
+  @if (isLoading) {
+    <div class="status-container">
+      <div class="spinner-violet"></div>
+      <p>Fetching order info...</p>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-card">
+      <p>{{ errorMessage }}</p>
+      <button class="btn-violet-lg px-4" (click)="goBack()">Return to Orders</button>
+    </div>
+  }
+
+  @if (!isLoading && order) {
+    <div class="row g-4">
+      
+      <div class="col-lg-4">
+        <div class="details-card summary-sidebar">
+          <h4 class="text-violet">Summary</h4>
+          <hr>
+          <div class="summary-item">
+            <span>Order ID:</span>
+            <strong>#{{ order.id }}</strong>
+          </div>
+          <div class="summary-item">
+            <span>Date:</span>
+            <strong>{{ order.date | date: 'medium' }}</strong>
+          </div>
+          <div class="summary-item">
+            <span>Payment:</span>
+            <span class="badge bg-violet-light">{{ order.paymentMethod }}</span>
+          </div>
+          <div class="summary-item">
+            <span>Status:</span>
+            <span class="status-text" [attr.data-status]="order.status">
+              {{ order.status }}
+            </span>
+          </div>
+          <hr>
+          <div class="summary-total">
+            <span>Total Amount</span>
+            <span class="total-price">{{ order.totalAmount | currency }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="details-card">
+          <h4 class="mb-4">Items Ordered</h4>
+          <div class="items-list">
+            @for (item of order.items; track item.id) {
+              <div class="order-item-card d-flex align-items-center justify-content-between p-3 mb-3">
+                <div class="d-flex align-items-center">
+                  <div class="item-icon">
+                    <i class="bi bi-box-seam"></i>
+                  </div>
+                  <div class="ms-3">
+                    <h6 class="mb-0">{{ item.productName || 'Product #' + item.productId }}</h6>
+                    <small class="text-muted">Quantity: {{ item.quantity }}</small>
+                  </div>
+                </div>
+                <div class="text-end">
+                  <p class="mb-0 fw-bold">{{ (item.price * item.quantity) | currency }}</p>
+                  <small class="text-muted">{{ item.price | currency }} each</small>
+                </div>
+              </div>
+            } @empty {
+              <p class="text-center py-4">No items found for this order.</p>
+            }
+          </div>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

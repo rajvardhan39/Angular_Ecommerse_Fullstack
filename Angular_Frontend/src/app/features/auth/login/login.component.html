@@ -1,0 +1,61 @@
+<div class="auth-page-container">
+  <div class="auth-card">
+    <div class="card-body">
+      <h2 class="auth-title">Login</h2>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input 
+            id="email" 
+            type="email" 
+            formControlName="email" 
+            class="custom-input"
+            [class.input-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+            placeholder="name@example.com"
+          >
+          <div class="error-feedback" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+            <span *ngIf="form.get('email')?.errors?.['required']">Email is required.</span>
+            <span *ngIf="form.get('email')?.errors?.['email']">Please enter a valid email.</span>
+          </div>
+        </div>
+
+        <div class="form-group no-margin-bottom">
+          <label for="password" class="form-label">Password</label>
+          <input 
+            id="password" 
+            type="password" 
+            formControlName="password" 
+            class="custom-input"
+            [class.input-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+            placeholder="Enter your password"
+          >
+          <div class="error-feedback" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+            Password is required.
+          </div>
+        </div>
+
+        <div class="text-right">
+          <a routerLink="/forgot-password" class="helper-link">Forgot password?</a>
+        </div>
+
+        <div class="action-row">
+          <button 
+            type="submit" 
+            class="btn-submit" 
+            [disabled]="form.invalid">
+            Sign In
+          </button>
+        </div>
+
+      </form>
+
+      <div class="auth-footer">
+        <p>
+          Don't have an account? <a routerLink="/register" class="register-link">Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

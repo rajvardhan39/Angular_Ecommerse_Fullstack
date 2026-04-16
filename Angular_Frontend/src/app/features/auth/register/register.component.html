@@ -1,0 +1,54 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-lg border-0" style="width: 100%; max-width: 450px;">
+    <div class="card-body p-4">
+      <h2 class="card-title text-center mb-4 fw-bold text-primary">Create Account</h2>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" formControlName="username" class="form-control"
+            [class.is-invalid]="form.get('username')?.invalid && form.get('username')?.touched"
+            placeholder="JohnDoe">
+          <div class="invalid-feedback">Username must be at least 3 characters.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email Address</label>
+          <input type="email" formControlName="email" class="form-control"
+            [class.is-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+            placeholder="name@example.com">
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" formControlName="password" class="form-control"
+            [class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+            placeholder="Min 6 characters">
+          <div class="invalid-feedback">Password must be at least 6 characters.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" formControlName="confirmPassword" class="form-control"
+            [class.is-invalid]="(form.get('confirmPassword')?.touched && form.hasError('mismatch'))"
+            placeholder="Repeat password">
+          <div class="invalid-feedback">Passwords do not match.</div>
+        </div>
+
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="form.invalid">
+            Register
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center mt-3">
+        <p class="mb-0 text-muted">
+          Already have an account? <a routerLink="/login" class="text-primary text-decoration-none fw-bold">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

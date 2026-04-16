@@ -1,0 +1,216 @@
+.main-status-filter {
+    appearance: none;
+    padding: 10px 38px 10px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #3E577D;
+    background: linear-gradient(90deg, #f5f3ff 0%, #e0e7ff 100%);
+    border: 2px solid #3E577D;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+    transition: border 0.2s, box-shadow 0.2s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 18px;
+    outline: none;
+}
+
+.main-status-filter:focus {
+    border: 2px solid #3E577D;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+.admin-orders-container {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.orders-header {
+    margin-bottom: 1.5rem;
+}
+
+.text-white {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-top: 0.5rem;
+    color: #1e293b;
+}
+
+
+.filter-action-bar {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-box {
+    flex: 0 0 320px;
+    max-width: 320px;
+    margin-right: 0.5rem;
+}
+
+.filter-box {
+    flex: 0 0 180px;
+    max-width: 180px;
+}
+
+.search-box {
+    flex: 1;
+}
+
+.search-box input, .filter-box select {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #3E577D;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.table-card {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #eef2f6;
+    overflow: hidden;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.custom-table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    padding: 1.25rem;
+}
+
+.custom-table tbody td {
+    padding: 1.1rem 1.25rem;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.order-id {
+    font-weight: 800;
+    color: #3E577D;
+    background: #f5f3ff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.customer-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.small-muted {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.item-badge {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    color: #475569;
+    width: fit-content;
+    margin-bottom: 4px;
+}
+
+.text-indigo {
+    color: #3E577D;
+    font-weight: 800;
+}
+
+.price-text {
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.payment-method {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.status-select {
+    appearance: none;
+    padding: 8px 30px 8px 14px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,0,0,0.05);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 14px;
+    width: 100%;
+}
+
+.status-placed { background-color: #e0e7ff !important; color: #3E577D !important; }
+.status-shipped { background-color: #fef3c7 !important; color: #92400e !important; }
+.status-delivered { background-color: #dcfce7 !important; color: #166534 !important; }
+.status-cancelled { background-color: #fee2e2 !important; color: #991b1b !important; }
+
+.empty-state {
+    text-align: center;
+    padding: 4rem !important;
+    color: #94a3b8;
+    font-weight: 600;
+}

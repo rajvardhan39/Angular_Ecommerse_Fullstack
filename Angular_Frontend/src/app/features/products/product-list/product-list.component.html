@@ -1,0 +1,111 @@
+<div class="shop-page">
+  <header class="shop-header">
+    <div class="header-overlay">
+      <h1>Premium Collection</h1>
+      <p>Exclusive pieces designed for the modern lifestyle</p>
+    </div>
+  </header>
+
+  <div class="shop-container">
+    <aside class="filter-sidebar">
+      <div class="filter-group">
+        <label>Search Products</label>
+        <div class="search-box">
+          <input type="text" placeholder="I'm looking for..." [(ngModel)]="search" (input)="onSearch()">
+          <i class="bi bi-search"></i>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Type</label>
+        <div class="search-box">
+          <select class="filter-select" [(ngModel)]="selectedTypeId" (change)="onTypeChange()">
+            <option value="">All Types</option>
+            <option *ngFor="let t of types" [value]="t.id">{{t.name}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Category</label>
+        <div class="search-box">
+          <select class="filter-select" [(ngModel)]="selectedCategoryId" (change)="onCategoryChange()" [disabled]="!selectedTypeId">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat.id">{{cat.name}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-group" *ngIf="subCategories.length > 0">
+        <label>Sub-Category</label>
+        <div class="search-box">
+          <select class="filter-select" [(ngModel)]="selectedSubCategoryId" (change)="onSearch()">
+            <option value="">All Sub-Categories</option>
+            <option *ngFor="let sub of subCategories" [value]="sub.id">{{sub.name}}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Price Range</label>
+        <div class="price-inputs">
+          <input type="number" placeholder="Min" [(ngModel)]="minPrice" (input)="onSearch()">
+          <span>-</span>
+          <input type="number" placeholder="Max" [(ngModel)]="maxPrice" (input)='onSearch()'>
+        </div>
+      </div>
+      
+      <button class="reset-btn" (click)="resetFilters()">Clear Filters</button>
+    </aside>
+
+    <main class="product-feed">
+      <div class="product-grid" *ngIf="products.length > 0">
+        <div class="shop-card" *ngFor="let product of products" (click)="getToDetails(product.id)">
+          <div class="image-wrapper">
+            <img [src]="'http://localhost:3000/images/' + product.image" [alt]="product.name" onerror="this.src='assets/placeholder.png'">
+            <div class="card-overlay">
+              <button class="quick-add" (click)="addToCart($event, product)">
+                <i class="bi" [ngClass]="isLoggedIn ? 'bi-bag-plus' : 'bi-lock'"></i>
+                {{ isLoggedIn ? 'Add to Bag' : 'Login to Shop' }}
+              </button>
+            </div>
+            <span class="price-tag">{{ product.price | currency:'USD'}}</span>
+          </div>
+          
+          <div class="product-info">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-meta">
+              <span class="category">{{ product.subCategory?.category?.name || 'Featured' }}</span>
+              <div class="rating">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-half"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="products.length === 0">
+        <i class="bi bi-bag-x"></i>
+        <h3>No items found</h3>
+        <p>Try adjusting your filters or search terms.</p>
+      </div>
+
+      <nav class="pagination" *ngIf="totalPages > 1">
+        <button class="pag-arrow" (click)="prevPages()" [disabled]="page === 1">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="page-numbers">
+          <span class="active-page">{{ page }}</span>
+          <span class="total-pages">of {{ totalPages }}</span>
+        </div>
+        <button class="pag-arrow" (click)="nextPage()" [disabled]="page === totalPages">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </nav>
+    </main>
+  </div>
+</div>

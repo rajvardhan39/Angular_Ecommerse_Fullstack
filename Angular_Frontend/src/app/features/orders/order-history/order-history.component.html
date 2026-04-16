@@ -1,0 +1,130 @@
+<div class="order-history-container">
+  <h2>Order History</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Spent</div>
+      <div class="stat-value">${{ stats.totalSpent }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Active Orders</div>
+      <div class="stat-value">{{ stats.activeOrders }}</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Search by ID or Status..." [(ngModel)]="searchTerm" (input)="applyFilters()" />
+    <input type="date" [(ngModel)]="filterDate" (change)="applyFilters()" />
+  </div>
+
+  @if (isLoading) {
+    <div class="skeleton-table">
+      <div class="skeleton-row" *ngFor="let i of [1,2,3,4,5]">
+        <div class="skeleton-cell" *ngFor="let j of [1,2,3,4,5,6]"></div>
+      </div>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-banner">
+      <p>{{ errorMessage }}</p>
+      <button (click)="loadOrders()">Retry</button>
+    </div>
+  }
+
+  @if (!isLoading && !errorMessage && orders.length === 0) {
+    <div class="empty-state">
+      <p>You haven't placed any orders yet.</p>
+      <button class="empty-button" (click)="router.navigate(['/products'])">Start Shopping</button>
+    </div>
+  }
+
+  @if (!isLoading && filteredOrders.length > 0) {
+    <div class="table-responsive">
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Payment</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of filteredOrders; track trackByOrderId($index, order)) {
+            <tr class="order-row">
+              <td><span class="order-badge">#{{ order.id }}</span></td>
+              <td>{{ order.date | date: 'mediumDate' }}</td>
+              <td>{{ order.paymentMethod }}</td>
+              <td>${{ order.totalAmount }}</td>
+              <td>
+                <span class="status-badge"
+                  [ngClass]="{
+                    'status-delivered': order.status === 'DELIVERED',
+                    'status-shipped': order.status === 'SHIPPED',
+                    'status-cancelled': order.status === 'CANCELLED',
+                    'status-placed': order.status === 'PLACED'
+                  }"
+                  [attr.data-status]="order.status">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn-details" (click)="viewDetails(order.id)">View Details</button>
+                  <!-- <button class="btn-buy-again" (click)="buyAgain(order)">Buy Again</button> -->
+                  <button class="btn-print" (click)="printInvoice(order)">Print</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div class="print-invoice" *ngIf="selectedOrder">
+    <div class="invoice-content">
+      <div class="invoice-header">
+        <h2>INVOICE</h2>
+        <p>Order #{{ selectedOrder.id }}</p>
+      </div>
+      <hr>
+      <div class="invoice-body">
+        <p><strong>Date:</strong> {{ selectedOrder.date | date:'medium' }}</p>
+        <p><strong>Payment Method:</strong> {{ selectedOrder.paymentMethod }}</p>
+        <p><strong>Status:</strong> {{ selectedOrder.status }}</p>
+        
+        <table class="invoice-items-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of selectedOrder.items; track item.productId) {
+              <tr>
+                <td>{{ item.productName }}</td>
+                <td>x{{ item.quantity }}</td>
+                <td>${{ item.price }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        
+        <div class="invoice-total">
+          <h3>Total Amount: ${{ selectedOrder.totalAmount }}</h3>
+        </div>
+      </div>
+      
+      <div class="no-print invoice-actions">
+          <button (click)="closeInvoice()" class="btn-print">Cancel</button>
+          <button onclick="window.print()" class="btn-details">Confirm Print</button>
+      </div>
+    </div>
+  </div>
+</div>

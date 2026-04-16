@@ -1,0 +1,64 @@
+<div class="admin-wrapper">
+  <div class="main-container">
+    <h2 class="section-title">Hierarchy Management</h2>
+
+    <div class="hierarchy-grid">
+      <section class="glass-card">
+        <h4 class="card-heading">Manage Types</h4>
+        <div class="custom-input-group">
+          <input type="text" class="premium-input" placeholder="New Type Name" [(ngModel)]="newType.name">
+          <button class="btn-primary-gradient" (click)="addType()">Add</button>
+        </div>
+        
+        <div class="data-list">
+          <div class="data-item" *ngFor="let t of types">
+            <span>{{ t.name }}</span>
+            <span class="badge badge-dark">ID: {{ t.id }}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h4 class="card-heading">Manage Categories</h4>
+        <div class="form-stack">
+          <select class="premium-input" [(ngModel)]="newCategory.typeId">
+            <option value="" disabled selected>Select Type</option>
+            <option *ngFor="let t of types" [value]="t.id">{{ t.name }}</option>
+          </select>
+          <div class="custom-input-group">
+            <input type="text" class="premium-input" placeholder="Category Name" [(ngModel)]="newCategory.name">
+            <button class="btn-primary-gradient" (click)="addCategory()">Add</button>
+          </div>
+        </div>
+
+        <div class="data-list">
+          <div class="data-item vertical" *ngFor="let c of categories">
+            <span class="fw-bold">{{ c.name }}</span>
+            <small class="text-muted">Type: {{ c.type?.name || 'N/A' }}</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h4 class="card-heading">Manage SubCategories</h4>
+        <div class="form-stack">
+          <select class="premium-input" [(ngModel)]="newSubCategory.categoryId">
+            <option value="" disabled selected>Select Category</option>
+            <option *ngFor="let c of categories" [value]="c.id">{{ c.name }}</option>
+          </select>
+          <div class="custom-input-group">
+            <input type="text" class="premium-input" placeholder="SubCategory Name" [(ngModel)]="newSubCategory.name">
+            <button class="btn-primary-gradient" (click)="addSubCategory()">Add</button>
+          </div>
+        </div>
+
+        <div class="data-list">
+          <div class="data-item vertical" *ngFor="let s of subCategories">
+            <span class="fw-bold">{{ s.name }}</span>
+            <small class="text-muted">Parent: {{ s.category?.name || 'N/A' }}</small>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,269 @@
+<div class="admin-products-container">
+  <div class="header-action-row">
+    <h2 class="text-white fw-bold">Inventory Management</h2>
+    <button class="btn-primary" (click)="showForm = true; isEditMode = false; productForm.reset()">
+      <i class="bi bi-plus-lg"></i> Add New Product
+    </button>
+  </div>
+
+  <div class="filter-card">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>Search Product</label>
+        <input type="text" class="custom-input-sm" placeholder="Search by name..." [(ngModel)]="filterValues.searchQuery">
+      </div>
+      <div class="filter-group">
+        <label>Type</label>
+        <select class="custom-select-sm" [ngModel]="filterValues.typeId" (ngModelChange)="onfilterTypeChange($event)">
+          <option value="">All Types</option>
+          @for (t of types; track t.id) { <option [value]="t.id">{{t.name}}</option> }
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Category</label>
+        <select class="custom-select-sm" [ngModel]="filterValues.categoryId" (ngModelChange)="onFilterCategoryChange($event)">
+          <option value="">All Categories</option>
+          @for (c of filteredFilterCategories; track c.id) { <option [value]="c.id">{{c.name}}</option> }
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Sub-Category</label>
+        <select class="custom-select-sm" [(ngModel)]="filterValues.subCategoryId">
+          <option value="">All Sub-Cats</option>
+          @for (s of filteredFilterSubCategories; track s.id) { <option [value]="s.id">{{s.name}}</option> }
+        </select>
+      </div>
+      <div class="filter-group">
+        <button class="btn-clear" (click)="clearFilters()">
+          <i class="bi bi-x-circle"></i> Clear Filters
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (showForm) {
+  <div class="modal-overlay" (click)="resetState()">
+    <div class="details-card animate-slide-down" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="m-0 text-dark">{{ isEditMode ? 'Update Product' : 'Create New Product' }}</h3>
+        <button type="button" class="btn-close-custom" (click)="resetState()">&times;</button>
+      </div>
+
+      <form [formGroup]="productForm" (ngSubmit)="submitProduct()">
+        <div class="form-row-three">
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-select" formControlName="typeId" (change)="onTypeChange($any($event.target).value)">
+              <option value="">Select Type</option>
+              @for (t of types; track t.id) { <option [value]="t.id">{{t.name}}</option> }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-select" formControlName="categoryId" (change)="onCategoryChange($any($event.target).value)">
+              <option value="">Select Category</option>
+              @for (c of filteredCategories; track c.id) { <option [value]="c.id">{{c.name}}</option> }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">SubCategory*</label>
+            <select class="form-select" formControlName="subCategoryId">
+              <option value="">Select SubCategory</option>
+              @for (s of filteredSubCategories; track s.id) { <option [value]="s.id">{{s.name}}</option> }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Product Name</label>
+          <input type="text" class="form-control" formControlName="name" placeholder="Enter product name">
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" formControlName="description" rows="2" placeholder="Enter product details"></textarea>
+        </div>
+
+        <div class="form-row-three">
+          <div class="form-group">
+            <label class="form-label">Price ($)</label>
+            <input type="number" class="form-control" formControlName="price">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Stock Units</label>
+            <input type="number" class="form-control" formControlName="stock">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Product Image</label>
+            <input type="file" class="form-control" (change)="onFileSelected($event)">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="resetState()">Cancel</button>
+          <button type="submit" class="btn-submit" [disabled]="productForm.invalid">
+            {{ isEditMode ? 'Update' : 'Create' }} Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  }
+
+  <div class="table-card">
+    <div class="table-container">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Product Details</th>
+            <th>Price</th>
+            <th>Availability</th>
+            <th>Hierarchy</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of displayProducts; track p.id) {
+          <tr>
+            <td>
+              <div class="product-cell">
+                <div class="cart-img-wrapper">
+                  @if (p.image) {
+                    <img [src]="'http://localhost:3000/images/' + p.image" class="product-img-mini" [alt]="p.name" onerror="this.src='assets/placeholder.png'">
+                  } @else {
+                    <div class="no-image-text">No Image</div>
+                  }
+                </div>
+                <div class="product-info">
+                  <div class="fw-bold text-dark">{{p.name}}</div>
+                  <div class="text-muted extra-small">ID: #{{p.id}}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="price-text">{{p.price | currency:'USD'}}</span></td>
+            <td>
+              <span class="status-badge" [ngClass]="p.stock > 0 ? 'status-delivered' : 'status-cancelled'">
+                {{ p.stock > 0 ? p.stock + ' units' : 'Out of Stock' }}
+              </span>
+            </td>
+            <td>
+              <span class="item-badge">{{p.subCategory?.name}}</span>
+              <div class="extra-small text-muted mt-1">{{p.subCategory?.category?.name}}</div>
+            </td>
+            <td>
+            <div class="action-buttons">
+  <button class="btn-edit" style="border-color: #3E577D; color: #3E577D" (click)="openViewDetails(p)">
+    <i class="bi bi-eye"></i> View
+  </button>
+  
+  <button class="btn-edit" (click)="editProduct(p)">
+    <i class="bi bi-pencil-square"></i> Edit
+  </button>
+  <button class="btn-delete" (click)="deleteProduct(p.id)">
+    <i class="bi bi-trash"></i> Delete
+  </button>
+</div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="empty-row">
+              <i class="bi bi-box-seam"></i>
+              <p>No products found matching your criteria.</p>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (showview && viewProduct) {
+  <div class="modal-backdrop" (click)="closeViewModal()">
+    <div class="modal-card animate-slide-down" (click)="$event.stopPropagation()">
+      
+      <div class="modal-header">
+        <div class="header-title-wrapper">
+          <h3 class="m-0 text-dark">Product Insights</h3>
+          <span class="text-muted small">ID: #{{ viewProduct.id }}</span>
+        </div>
+        <button class="close-icon-advanced" (click)="closeViewModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="product-info-grid">
+          <div class="product-visual-wrapper">
+             <div class="visual-inner">
+                @if (viewProduct.image) {
+                  <img [src]="'http://localhost:3000/images/' + viewProduct.image" 
+                       style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+                } @else {
+                  <i class="bi bi-box-seam"></i>
+                }
+             </div>
+             <div class="visual-badge" [class.low]="viewProduct.stock < 10">
+                {{ viewProduct.stock < 10 ? 'Low Stock' : 'In Stock' }}
+             </div>
+          </div>
+          
+          <div class="product-data">
+            <div class="data-group">
+              <label>Product Name</label>
+              <p class="product-name-title">{{ viewProduct.name }}</p>
+            </div>
+            
+            <div class="data-group">
+              <label>Description</label>
+              <p class="product-description">
+                {{ viewProduct.description || 'No description provided for this item.' }}
+              </p>
+            </div>
+
+            <div class="data-row-split">
+              <div class="data-group">
+                <label>Unit Price</label>
+                <p class="price-highlight">{{ viewProduct.price | currency:'USD' }}</p>
+              </div>
+              <div class="data-group text-right">
+                <label>Hierarchy</label>
+                <p class="text-dark fw-bold m-0" style="font-size: 0.9rem;">{{ viewProduct.subCategory?.name }}</p>
+                <p class="text-muted m-0" style="font-size: 0.75rem;">{{ viewProduct.subCategory?.category?.name }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-advanced">
+        <button class="btn-dismiss-advanced" (click)="closeViewModal()">Dismiss</button>
+        <button class="btn-primary-advanced" (click)="editFromView(viewProduct)">
+          <i class="bi bi-pencil-square"></i> Edit Product
+        </button>
+      </div>
+      
+    </div>
+  </div>
+}
+
+@if (showDeleteConfirm) {
+  <div class="modal-backdrop" (click)="closeDeleteModal()">
+    <div class="confirm-card animate-slide-down" (click)="$event.stopPropagation()">
+      <div class="confirm-icon">
+        <i class="bi bi-exclamation-triangle"></i>
+      </div>
+      <h3>Are you sure?</h3>
+      <p>This action cannot be undone. Product #{{productToDeleteId}} will be permanently removed from inventory.</p>
+      
+      <div class="confirm-actions">
+        <button class="btn-dismiss-advanced" (click)="closeDeleteModal()">Cancel</button>
+        <button class="btn-danger-confirm" (click)="confirmDelete()">
+          <i class="bi bi-trash"></i> Delete Now
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
